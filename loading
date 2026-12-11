@@ -1,0 +1,31 @@
+#!/usr/bin/bash
+
+str=""
+n=''
+
+stevilo(){
+    num=$1
+    if (( $num > 140 )); then
+        num=143
+    fi
+    echo $num
+}
+
+if [[ -z $1 ]]; then
+    n=20
+else
+    n=$(stevilo $1)
+fi
+for((i=0;i<=n;i++)); do
+    str="["
+    for((k=0;k <= i;k++)); do
+        str="$str#"
+    done
+    for((j=n-i;j > 0;j--)); do
+        str="$str-"
+    done
+    sleep 0.2
+    printf "\r$str]"
+done
+
+printf "\n"

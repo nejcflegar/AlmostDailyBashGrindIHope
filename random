@@ -1,0 +1,45 @@
+#!/usr/bin/bash
+
+genNum(){
+    local num=$RANDOM$RANDOM$RANDOM
+    echo $(($num % $1))
+}
+
+genNumInterval(){
+    local num1=$1
+    local num2=$2
+    local temp=$num1
+    if [[ $num1 -gt $num2 ]]; then
+        num1=$num2
+        num2=$temp
+    fi
+    temp=$(($num2 - $num1))
+    temp=$(genNum $temp)
+    temp=$(($num1 + $temp))
+    echo $temp
+    exit 0
+}
+
+if [[ -z $1 ]]; then
+    genNum 10
+    exit 0
+fi
+
+if [[  $1 == --help || $1 == -h ]]; then
+    printf "Only random generates a random number between 0 and 10.\n"
+    printf "Using random -s num1 generates a number which is the size of num1. Example:\n"
+    printf "    random -s 100 ~ generates a number between 0 and 100\n"
+    printf "Using random -i num1 num2 generates a number in the interval of [num1,num2]. Example:\n"
+    printf "    random -i 10 20 ~ generates a number between 10 and 20\n"
+    exit 0
+fi
+
+if [[ $1 == -s && -n $2 ]]; then
+    genNum $2
+    exit 0
+fi
+
+if [[ $1 == -i && -n $2 && -n $3 ]]; then
+    genNumInterval $2 $3
+    exit 0
+fi

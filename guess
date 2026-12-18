@@ -9,22 +9,25 @@ getDelay(){
     fi
 }
 
-echo -n "Guess a number from 0 to 10: "
-read guess
-echo  You have guessed $guess! Lets see if you got it!
-echo "    v    "
+while true; do
+    echo -n "Guess a number from 0 to 10: "
+    read guess
+    echo  You have guessed $guess! Lets see if you got it!
+    echo "    v    "
 
-for ((i=0; i < 25; i++ )); do
-    num=$(($RANDOM%10))
-    sleeper=$(getDelay $i)
-    printf "\r    $num"
-    sleep $sleeper
+    for ((i=0; i < 25; i++ )); do
+        num=$(($RANDOM%10))
+        sleeper=$(getDelay $i)
+        printf "\r    $num"
+        sleep $sleeper
+    done
+
+    printf "\n"
+
+    if [[ $num == $guess ]]; then
+        echo "Yay you did it!"
+        exit 0
+    else
+        echo "Too bad! Better luck next time!"
+    fi
 done
-
-printf "\n"
-
-if [[ $num == $guess ]]; then
-    echo "Yay you did it!"
-else
-    echo "Too bad! Better luck next time!"
-fi
